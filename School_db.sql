@@ -34,3 +34,4 @@ from students s
 join student_profiles sp
 on s.student_id = sp.student_id;
 
+
