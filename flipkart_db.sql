@@ -24,3 +24,87 @@ insert into products(name,sku_code,price,stock_quantity,is_available,category) v
 ('Water Bottle','WB123456',699.00,90,TRUE,'Fitness');
 
 select*from products;
+
+select name price from products;
+
+select*from products where category = 'Electronics';
+
+select category from products group by category;
+
+select category, count(*) from products
+group by category
+having count(*)>1;
+
+select*from products order by price Asc;
+
+select*from products limit 3;
+
+select name as item_name , price as item_price from products;
+
+select distinct category from products;
+
+select count(product_id) from products;
+select sum(price) from products;
+
+select round(avg(price),2) from products;
+select min(price) from products;
+select max(price) from products;
+
+select name,price from products
+where price = (select min(price) from prodcuts);
+
+select avg(price) from products
+where category in ('Home & Kitchen','Fitness');
+
+select name, stock_quantity from products
+where is_available = TRUE
+and stock_quantity>50 and price!=299.00;
+
+select catergory, max(price) from products
+group by category;
+
+select distinct upper(category) from products
+order by upper(category) desc;
+
+select length(name) from products;
+
+select name, substr(sku_code,1,2) from products;
+select left(sku_code,2) from products;
+
+select cancat_ws('',name, category) from products;
+select replace(sku_code,left(sku_code,2),'GG') from products;
+
+alter table products
+add column price_tag text;
+
+update products
+set price_tag =
+case
+when price>100 then 'Expensive'
+when price between 500 and 1000 then 'Moderate'
+else 'Cheap'
+end;
+
+alter table products
+add column availability_status varchar(40);
+
+update products
+set availability_status =
+case
+when is_available then 'In Stock'
+else 'Out of Stock'
+end;
+
+
+alter table products
+add column stock_level varchar(60);
+
+update products
+set stock_level =
+case 
+when stock_quantity>100 then 'High Stock'
+when stock_quantity between 30 and 100 then 'Medium Stock'
+else 'Low Stock'
+end;
+
+select*from products
